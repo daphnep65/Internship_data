@@ -1,0 +1,378 @@
+LAMMPS (22 Jul 2025 - Update 6)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread.
+  using 1 OpenMP thread(s) per MPI task
+processors * * 1
+
+units lj
+atom_style angle
+dimension 3
+boundary p p p
+timestep 0.1
+
+read_data /home/dpersoon/Code/membranes/curved_surface/visuals_report/equilibration/vesicle_x0.1_sh0.9.data
+Reading data file ...
+  orthogonal box = (-28 -28 -28) to (28 28 28)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  24000 atoms
+  scanning bonds ...
+  1 = max bonds/atom
+  scanning angles ...
+  1 = max angles/atom
+  orthogonal box = (-28 -28 -28) to (28 28 28)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  16000 bonds
+  reading angles ...
+  8000 angles
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     2 = max # of 1-2 neighbors
+     1 = max # of 1-3 neighbors
+     1 = max # of 1-4 neighbors
+     2 = max # of special neighbors
+  special bonds CPU = 0.006 seconds
+  read_data CPU = 0.193 seconds
+group all type 1 2 3
+24000 atoms in group all
+group membrane type 1 2 3
+24000 atoms in group membrane
+group heads type 1 3
+8000 atoms in group heads
+bond_style hybrid fene
+special_bonds lj 0.0 1.0 1.0
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        1        1       
+  special bond factors coul:  0        0        0       
+     2 = max # of 1-2 neighbors
+     1 = max # of 1-3 neighbors
+     1 = max # of 1-4 neighbors
+     2 = max # of special neighbors
+  special bonds CPU = 0.004 seconds
+bond_coeff 1 fene 30.0 1.5 1.0 1.0
+
+angle_style hybrid harmonic
+angle_coeff 1 harmonic 5.0 180.0
+
+comm_modify cutoff 2.0
+pair_style soft 1.0
+
+dump eq all netcdf 1000 equilibration.nc xu yu zu
+
+pair_coeff * * 1 0.5
+fix 1 all nve/limit 0.1
+run 5000
+Generated 0 of 3 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 0.8
+  ghost atom cutoff = 2
+  binsize = 0.4, bins = 140 140 140
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair soft, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 24.37 | 24.37 | 24.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0              0.19195428     13.891867      14.083821     -0.89403442   
+      5000   0.31393805     1.3628438e-07  16.256279      16.727167      0.30340761   
+Loop time of 8.25567 on 1 procs for 5000 steps with 24000 atoms
+
+Performance: 5232768.531 tau/day, 605.645 timesteps/s, 14.535 Matom-step/s
+99.7% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 1.2792     | 1.2792     | 1.2792     |   0.0 | 15.49
+Bond    | 3.3195     | 3.3195     | 3.3195     |   0.0 | 40.21
+Neigh   | 1.0726     | 1.0726     | 1.0726     |   0.0 | 12.99
+Comm    | 0.058788   | 0.058788   | 0.058788   |   0.0 |  0.71
+Output  | 0.22211    | 0.22211    | 0.22211    |   0.0 |  2.69
+Modify  | 1.9315     | 1.9315     | 1.9315     |   0.0 | 23.40
+Other   |            | 0.372      |            |       |  4.51
+
+Nlocal:          24000 ave       24000 max       24000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          17197 ave       17197 max       17197 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 17197
+Ave neighs/atom = 0.71654167
+Ave special neighs/atom = 2
+Neighbor list builds = 152
+Dangerous builds = 0
+
+pair_coeff * * 3 0.7
+fix 1 all nve/limit 0.1
+run 5000
+Generated 0 of 3 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 26.24 | 26.24 | 26.24 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+      5000   0.31393805     0.39263093     16.256279      17.119798      0.40921456   
+     10000   0.32548574     4.3930232e-07  16.277604      16.765813      0.33435912   
+Loop time of 8.18429 on 1 procs for 5000 steps with 24000 atoms
+
+Performance: 5278405.216 tau/day, 610.927 timesteps/s, 14.662 Matom-step/s
+99.8% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 1.8017     | 1.8017     | 1.8017     |   0.0 | 22.01
+Bond    | 3.4177     | 3.4177     | 3.4177     |   0.0 | 41.76
+Neigh   | 0.3368     | 0.3368     | 0.3368     |   0.0 |  4.12
+Comm    | 0.028024   | 0.028024   | 0.028024   |   0.0 |  0.34
+Output  | 0.21956    | 0.21956    | 0.21956    |   0.0 |  2.68
+Modify  | 1.975      | 1.975      | 1.975      |   0.0 | 24.13
+Other   |            | 0.4055     |            |       |  4.95
+
+Nlocal:          24000 ave       24000 max       24000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          28821 ave       28821 max       28821 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 28821
+Ave neighs/atom = 1.200875
+Ave special neighs/atom = 2
+Neighbor list builds = 44
+Dangerous builds = 0
+
+pair_coeff * * 5 0.9
+fix 1 all nve/limit 0.1
+run 5000
+Generated 0 of 3 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 26.24 | 26.24 | 26.24 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+     10000   0.32548574     0.76185255     16.277604      17.527665      0.61357972   
+     15000   0.33108238     4.8957222e-05  16.282018      16.778669      0.340268     
+Loop time of 10.0085 on 1 procs for 5000 steps with 24000 atoms
+
+Performance: 4316351.909 tau/day, 499.578 timesteps/s, 11.990 Matom-step/s
+99.8% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.3039     | 3.3039     | 3.3039     |   0.0 | 33.01
+Bond    | 3.4672     | 3.4672     | 3.4672     |   0.0 | 34.64
+Neigh   | 0.56938    | 0.56938    | 0.56938    |   0.0 |  5.69
+Comm    | 0.032099   | 0.032099   | 0.032099   |   0.0 |  0.32
+Output  | 0.23502    | 0.23502    | 0.23502    |   0.0 |  2.35
+Modify  | 1.9792     | 1.9792     | 1.9792     |   0.0 | 19.77
+Other   |            | 0.4218     |            |       |  4.21
+
+Nlocal:          24000 ave       24000 max       24000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          49153 ave       49153 max       49153 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 49153
+Ave neighs/atom = 2.0480417
+Ave special neighs/atom = 2
+Neighbor list builds = 67
+Dangerous builds = 0
+
+pair_coeff * * 7 1.0
+fix 1 all nve/limit 0.01
+run 5000
+Generated 0 of 3 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 26.24 | 26.24 | 26.24 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+     15000   0.33108238     0.32987003     16.282018      17.108491      0.64513806   
+     20000   0.0033194279   5.4478552e-05  13.501826      13.506859      0.020897348  
+Loop time of 10.7084 on 1 procs for 5000 steps with 24000 atoms
+
+Performance: 4034219.956 tau/day, 466.924 timesteps/s, 11.206 Matom-step/s
+99.6% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 4.3718     | 4.3718     | 4.3718     |   0.0 | 40.83
+Bond    | 3.4805     | 3.4805     | 3.4805     |   0.0 | 32.50
+Neigh   | 0.16412    | 0.16412    | 0.16412    |   0.0 |  1.53
+Comm    | 0.019299   | 0.019299   | 0.019299   |   0.0 |  0.18
+Output  | 0.23952    | 0.23952    | 0.23952    |   0.0 |  2.24
+Modify  | 1.9935     | 1.9935     | 1.9935     |   0.0 | 18.62
+Other   |            | 0.4397     |            |       |  4.11
+
+Nlocal:          24000 ave       24000 max       24000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          65328 ave       65328 max       65328 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 65328
+Ave neighs/atom = 2.722
+Ave special neighs/atom = 2
+Neighbor list builds = 18
+Dangerous builds = 0
+
+pair_coeff * * 9 1.0
+fix 1 all nve/limit 0.01
+run 5000
+Generated 0 of 3 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 26.24 | 26.24 | 26.24 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+     20000   0.0033194279   7.0043853e-05  13.501826      13.506875      0.021289554  
+     25000   0.0033192259   1.3724663e-05  13.501825      13.506817      0.020125401  
+Loop time of 10.5978 on 1 procs for 5000 steps with 24000 atoms
+
+Performance: 4076310.114 tau/day, 471.795 timesteps/s, 11.323 Matom-step/s
+99.5% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.8016     | 3.8016     | 3.8016     |   0.0 | 35.87
+Bond    | 3.8223     | 3.8223     | 3.8223     |   0.0 | 36.07
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0044682  | 0.0044682  | 0.0044682  |   0.0 |  0.04
+Output  | 0.27873    | 0.27873    | 0.27873    |   0.0 |  2.63
+Modify  | 2.1861     | 2.1861     | 2.1861     |   0.0 | 20.63
+Other   |            | 0.5046     |            |       |  4.76
+
+Nlocal:          24000 ave       24000 max       24000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          65466 ave       65466 max       65466 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 65466
+Ave neighs/atom = 2.72775
+Ave special neighs/atom = 2
+Neighbor list builds = 0
+Dangerous builds = 0
+
+unfix 1
+neigh_modify every 1 delay 1
+timestep 0.01
+comm_modify cutoff 3.022462048309373
+pair_coeff * * 0 0
+
+pair_style hybrid cosine/squared 2.622462048309373
+pair_coeff 1 1 cosine/squared 0.9090909090909091 1.0663389458939043 1.0663389458939043 wca
+WARNING: Cosine/squared set to WCA only (cutoff = sigma)
+For more information see https://docs.lammps.org/err0021 (src/EXTRA-PAIR/pair_cosine_squared.cpp:158)
+pair_coeff 1 2 cosine/squared 0.9090909090909091 1.0663389458939043 1.0663389458939043 wca
+WARNING: Cosine/squared set to WCA only (cutoff = sigma)
+For more information see https://docs.lammps.org/err0021 (src/EXTRA-PAIR/pair_cosine_squared.cpp:158)
+pair_coeff 1 3 cosine/squared 0.9090909090909091 0.8979696386474985 0.8979696386474985 wca
+WARNING: Cosine/squared set to WCA only (cutoff = sigma)
+For more information see https://docs.lammps.org/err0021 (src/EXTRA-PAIR/pair_cosine_squared.cpp:158)
+pair_coeff 2 2 cosine/squared 0.9090909090909091 1.122462048309373 2.622462048309373 wca
+pair_coeff 2 3 cosine/squared 0.9090909090909091 0.8979696386474985 0.8979696386474985 wca
+WARNING: Cosine/squared set to WCA only (cutoff = sigma)
+For more information see https://docs.lammps.org/err0021 (src/EXTRA-PAIR/pair_cosine_squared.cpp:158)
+pair_coeff 3 3 cosine/squared 0.9090909090909091 0.8979696386474985 0.8979696386474985 wca
+WARNING: Cosine/squared set to WCA only (cutoff = sigma)
+For more information see https://docs.lammps.org/err0021 (src/EXTRA-PAIR/pair_cosine_squared.cpp:158)
+
+minimize 1.0e-4 1.0e-6 100 1000
+Switching to 'neigh_modify every 1 delay 0 check yes' setting during minimization
+Generated 0 of 3 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.922462
+  ghost atom cutoff = 3.022462
+  binsize = 1.461231, bins = 39 39 39
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair cosine/squared, perpetual
+      attributes: half, newton on, cut 2.922462048309373
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 17.98 | 17.98 | 17.98 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+     25000   0.0033192259  -4.8560545      13.501825      8.6507492      0.19679796   
+     25100   0.0033192259  -6.3122265      13.513887      7.2066392     -0.26918626   
+Loop time of 4.53073 on 1 procs for 100 steps with 24000 atoms
+
+100.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = max iterations
+  Energy initial, next-to-last, final = 
+      8.64577060638069   7.20567655884435    7.2016605914494
+  Force two-norm initial, final = 3317.0405 288.69621
+  Force max component initial, final = 58.113838 80.545765
+  Final line search alpha, max atom move = 0.00078940229 0.063583011
+  Iterations, force evaluations = 100 142
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.2812     | 3.2812     | 3.2812     |   0.0 | 72.42
+Bond    | 0.15606    | 0.15606    | 0.15606    |   0.0 |  3.44
+Neigh   | 0.98611    | 0.98611    | 0.98611    |   0.0 | 21.77
+Comm    | 0.0083355  | 0.0083355  | 0.0083355  |   0.0 |  0.18
+Output  | 0.0001542  | 0.0001542  | 0.0001542  |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.09887    |            |       |  2.18
+
+Nlocal:          24000 ave       24000 max       24000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         942534 ave      942534 max      942534 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 942534
+Ave neighs/atom = 39.27225
+Ave special neighs/atom = 2
+Neighbor list builds = 32
+Dangerous builds = 0
+fix langevin all langevin 1.0 1.0 1.0 1 zero yes
+fix nve all nve
+
+run 10000
+Generated 0 of 3 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 16.12 | 16.12 | 16.12 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+     25100   0.0033192259  -6.3122265      13.513887      7.2066392     -0.26918626   
+     35100   0.99937219    -5.231381       14.093937      10.361552     -0.011000535  
+Loop time of 278.635 on 1 procs for 10000 steps with 24000 atoms
+
+Performance: 31008.278 tau/day, 35.889 timesteps/s, 861.341 katom-step/s
+100.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 174.13     | 174.13     | 174.13     |   0.0 | 62.50
+Bond    | 8.1641     | 8.1641     | 8.1641     |   0.0 |  2.93
+Neigh   | 82.784     | 82.784     | 82.784     |   0.0 | 29.71
+Comm    | 0.7265     | 0.7265     | 0.7265     |   0.0 |  0.26
+Output  | 0.46319    | 0.46319    | 0.46319    |   0.0 |  0.17
+Modify  | 11.302     | 11.302     | 11.302     |   0.0 |  4.06
+Other   |            | 1.062      |            |       |  0.38
+
+Nlocal:          24000 ave       24000 max       24000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         891827 ave      891827 max      891827 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 891827
+Ave neighs/atom = 37.159458
+Ave special neighs/atom = 2
+Neighbor list builds = 2651
+Dangerous builds = 0
+
+
+Total wall time: 0:05:31
